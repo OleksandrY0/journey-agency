@@ -7,12 +7,13 @@ export const Hero = () => {
       <div className={styles.hero__wrapper}>
         <div className={styles.hero__content}>
           <h1 className={styles.hero__content_title}>
-            Плануйте впевнено. Подорожуйте без кордонів
+            Плануйте впевнено. <br />
+            Подорожуйте без кордонів
           </h1>
 
           <div className={styles.hero__content__box}>
             {" "}
-            <p>
+            <p className={styles.hero__content__p}>
               Ми допомагаємо клієнтам відкривати візи та виходити на нові
               можливості за кордоном. Чітка стратегія, професійний супровід i
               підтримка на кожному етапі процесу.

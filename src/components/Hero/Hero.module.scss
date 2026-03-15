@@ -43,8 +43,20 @@
     }
 
     &_title {
+      font-size: 28px;
+
+      // padding-top: 12px;
       @include on-tablet {
-        padding-top: 40px;
+        padding-top: 0;
+        font-size: 48px;
+      }
+    }
+
+    &__p {
+      font-size: 14px;
+
+      @include on-tablet {
+        font-size: 24px;
       }
     }
 
