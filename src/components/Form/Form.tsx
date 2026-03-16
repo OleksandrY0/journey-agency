@@ -29,7 +29,7 @@ export const Form = () => {
   });
   const [errors, setErrors] = useState({ name: "", email: "", message: "" });
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const newErrors = { name: "", email: "", message: "" };
     let isErr = false;
@@ -54,8 +54,25 @@ export const Form = () => {
 
     setErrors(newErrors);
 
-    if (!isErr) {
+    if (isErr) {
       return;
+    }
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        setFormData({ name: "", email: "", message: "" });
+        alert("Заявка прийнята");
+      } else {
+        alert("Помилка при відправці сервером");
+      }
+    } catch (error) {
+      console.error("Помилка мережі:", error);
     }
   };
 
