@@ -1,6 +1,7 @@
-import { Form } from "@/components/Form/Form";
+import { Footer } from "@/components/Footer";
+import { Form } from "@/components/Form";
 import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero/Hero";
+import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
 import { ServicesSlider } from "@/components/ServicesSlider";
 
@@ -13,6 +14,7 @@ export default function Home() {
         <ServicesSlider />
         <Services />
         <Form />
+        <Footer />
       </div>
     </main>
   );
