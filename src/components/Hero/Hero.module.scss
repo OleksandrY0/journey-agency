@@ -9,6 +9,7 @@
   overflow: hidden;
   // max-width: 1640px;
   // margin: 0 auto;
+  background-color: #fff;
 
   @include on-pc {
     min-height: calc(100vh - #{$header-height-pc});

@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero/Hero";
-import { ServicesSlider } from "@/components/ServicesSlider/ServicesSlider";
+import { Services } from "@/components/Services";
+import { ServicesSlider } from "@/components/ServicesSlider";
 
 export default function Home() {
   return (
@@ -9,6 +10,7 @@ export default function Home() {
       <div className="page">
         <Hero />
         <ServicesSlider />
+        <Services />
       </div>
     </main>
   );

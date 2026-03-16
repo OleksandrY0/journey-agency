@@ -3,7 +3,6 @@
 
 .services {
   @include content-padding-inline;
-  background-color: #f8fafc;
 
   :global(.swiper) {
     padding: 40px 0;
