@@ -36,6 +36,18 @@
   }
 }
 
+@mixin top-for-menu {
+  top: $header-height-phone;
+
+  @include on-tablet {
+    top: $header-height-tablet;
+  }
+
+  @include on-pc {
+    top: $header-height-pc;
+  }
+}
+
 @mixin header-padding-inline {
   padding-inline: $header-padding-phone;
 
