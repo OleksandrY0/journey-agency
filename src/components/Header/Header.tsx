@@ -4,14 +4,8 @@ import Link from "next/link";
 import styles from "./Header.module.scss";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-
-const SERVICES_LINKS = [
-  { label: "Консьєрж сервіс", href: "#" },
-  { label: "Візовий супровід", href: "#" },
-  { label: "Консультації", href: "#" },
-  { label: "B2B", href: "#" },
-  { label: "Гайди", href: "#" },
-];
+import { useTranslations } from "next-intl";
+import { usePathname, useRouter } from "next/navigation";
 
 export const Header = () => {
   const [isOpenServices, setIsOpenServices] = useState(false);
@@ -20,6 +14,10 @@ export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobileLangOpen, setMobileLangOpen] = useState(false);
+
+  const t = useTranslations("Header");
+  const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     if (isMenuOpen) {
@@ -38,6 +36,26 @@ export const Header = () => {
     setMobileLangOpen(false);
   };
 
+  const changeLanguage = (newLocale: string) => {
+    if (!pathname) return;
+    const segments = pathname.split("/");
+    segments[1] = newLocale;
+    router.push(segments.join("/"));
+
+    closeMenu();
+    setIsOpenLanguages(false);
+  };
+
+  const SERVICES_LINKS = [
+    { label: t("servicesList.concierge"), href: "#" },
+    { label: t("servicesList.visa"), href: "#" },
+    { label: t("servicesList.consulting"), href: "#" },
+    { label: t("servicesList.b2b"), href: "#" },
+    { label: t("servicesList.guides"), href: "#" },
+  ];
+
+  const currentLang = pathname?.split("/")[1]?.toUpperCase() || "UA";
+
   return (
     <header className={styles.header}>
       <div className={styles.header__logo}>
@@ -51,7 +69,7 @@ export const Header = () => {
       <nav className={styles.header__nav} aria-label="Головне навігаційне меню">
         <ul className={styles.header__nav__list}>
           <li className={styles.header__nav__list__item}>
-            <Link href="#about">Про мене</Link>
+            <Link href="#about">{t("about")}</Link>
           </li>
 
           <li
@@ -60,7 +78,7 @@ export const Header = () => {
             onMouseLeave={() => setIsOpenServices(false)}
           >
             <span className={styles.header__nav__list__item__link}>
-              Послуги
+              {t("services")}
             </span>
             <Image
               width={14}
@@ -86,7 +104,7 @@ export const Header = () => {
             href="#contacts"
             className={styles.header__nav__right__contacts}
           >
-            Контакти
+            {t("contacts")}
           </Link>
 
           <div
@@ -96,7 +114,7 @@ export const Header = () => {
           >
             <div className="header__nav__right__language__wrapper">
               <button className={styles.header__nav__right__language__btn}>
-                UA
+                {currentLang}
               </button>
               <Image
                 width={14}
@@ -109,13 +127,13 @@ export const Header = () => {
             {isOpenLanguages && (
               <ul className={styles.dropdown_languages}>
                 <li>
-                  <button>UA</button>
+                  <button onClick={() => changeLanguage("ua")}>UA</button>
                 </li>
                 <li>
-                  <button>EN</button>
+                  <button onClick={() => changeLanguage("en")}>EN</button>
                 </li>
                 <li>
-                  <button>RU</button>
+                  <button onClick={() => changeLanguage("ru")}>RU</button>
                 </li>
               </ul>
             )}
@@ -152,7 +170,7 @@ export const Header = () => {
                 onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
                 aria-expanded={mobileServicesOpen}
               >
-                <p>Послуги</p>
+                <p>{t("services")}</p>
                 <Image
                   width={14}
                   height={14}
@@ -177,13 +195,13 @@ export const Header = () => {
 
             <li className={styles.mobileMenu__list__item}>
               <Link href="#about" onClick={closeMenu}>
-                <p>Про мене</p>
+                <p>{t("about")}</p>
               </Link>
             </li>
 
             <li className={styles.mobileMenu__list__item}>
               <Link href="#contacts" onClick={closeMenu}>
-                <p>Контакти</p>
+                <p>{t("contacts")}</p>
               </Link>
             </li>
 
@@ -193,7 +211,7 @@ export const Header = () => {
                 onClick={() => setMobileLangOpen(!mobileLangOpen)}
                 aria-expanded={mobileLangOpen}
               >
-                <p>Мова (UA)</p>
+                <p>{t("language")}</p>
                 <Image
                   width={14}
                   height={14}
@@ -207,22 +225,20 @@ export const Header = () => {
                 className={`${styles.mobileSubMenu} ${mobileLangOpen ? styles.mobileSubMenu__active : ""}`}
               >
                 <li>
-                  <button onClick={closeMenu}>UA</button>
+                  <button onClick={() => changeLanguage("ua")}>UA</button>
                 </li>
                 <li>
-                  <button onClick={closeMenu}>EN</button>
+                  <button onClick={() => changeLanguage("en")}>EN</button>
                 </li>
                 <li>
-                  <button onClick={closeMenu}>RU</button>
+                  <button onClick={() => changeLanguage("ru")}>RU</button>
                 </li>
               </ul>
             </li>
           </ul>
         </nav>
 
-        <button className={styles.mobileMenu__btn}>
-          Отримати консультацію
-        </button>
+        <button className={styles.mobileMenu__btn}>{t("consultation")}</button>
       </div>
     </header>
   );

@@ -1,18 +1,18 @@
 import Link from "next/link";
 import styles from "./Footer.module.scss";
+import { useTranslations } from "next-intl";
 
 export const Footer = () => {
+  const t = useTranslations("Footer");
+
   return (
     <footer className={styles.footer}>
       <div className={styles.footer__top}>
         <div className={styles.footer__top__text}>
-          <p className={styles.footer__p}>Звʼяжіться з нами</p>
-          <h2 className={styles.footer__title}>
-            Почніть свій візовий шлях впевнено.
-          </h2>
+          <p className={styles.footer__p}>{t("subtitle")}</p>
+          <h2 className={styles.footer__title}>{t("title")}</h2>
         </div>
         <div className={styles.footer__top__info}>
-          {/* Прибрали h1, замінили на div для лого */}
           <div className={styles.footer__logo}>
             JOURNEY <br /> AGENCY
           </div>
@@ -51,19 +51,19 @@ export const Footer = () => {
         <nav className={styles.footer__nav}>
           <ul className={styles.footer__nav__list}>
             <li>
-              <Link href="#about">Про мене</Link>
+              <Link href="#about">{t("about")}</Link>
             </li>
             <li>
-              <Link href="#services">Послуги</Link>
+              <Link href="#services">{t("services")}</Link>
             </li>
             <li>
-              <Link href="#contacts">Контакти</Link>
+              <Link href="#contacts">{t("contacts")}</Link>
             </li>
           </ul>
         </nav>
 
         <div className={styles.footer__date}>
-          © {new Date().getFullYear()} Journey Agency. Всі права захищені
+          © {new Date().getFullYear()} {t("copyright")}
         </div>
       </div>
     </footer>

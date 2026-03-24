@@ -2,22 +2,7 @@
 
 import { useState } from "react";
 import styles from "./Form.module.scss";
-
-const FORM_INPUTS = [
-  { id: "name", label: "Ім'я", type: "text", placeholder: "Ваші дані" },
-  {
-    id: "email",
-    label: "Електронна пошта",
-    type: "email",
-    placeholder: "Ваша пошта",
-  },
-  {
-    id: "message",
-    label: "Повідомлення",
-    type: "text",
-    placeholder: "Введіть текст",
-  },
-] as const;
+import { useTranslations } from "next-intl";
 
 const EMAIL_PATTERN = /^[\w.+-]+@([\w-]+\.){1,3}[\w-]{2,}$/;
 
@@ -35,20 +20,20 @@ export const Form = () => {
     let isErr = false;
 
     if (formData.name.trim().length === 0) {
-      newErrors.name = "Будь ласка, введіть імʼя";
+      newErrors.name = t("errors.nameEmpty");
       isErr = true;
     } else if (formData.name.trim().length < 2) {
-      newErrors.name = "Ваше ім'я занадто коротке";
+      newErrors.name = t("errors.nameShort");
       isErr = true;
     }
 
     if (!EMAIL_PATTERN.test(formData.email)) {
-      newErrors.email = "Введіть коректний email";
+      newErrors.email = t("errors.emailInvalid");
       isErr = true;
     }
 
     if (formData.message.trim().length < 6) {
-      newErrors.message = "Опишіть проблему (Мінімум 6 символів)";
+      newErrors.message = t("errors.messageShort");
       isErr = true;
     }
 
@@ -76,13 +61,34 @@ export const Form = () => {
     }
   };
 
+  const t = useTranslations("Form");
+
+  const FORM_INPUTS = [
+    {
+      id: "name",
+      label: t("labels.name"),
+      type: "text",
+      placeholder: t("placeholders.name"),
+    },
+    {
+      id: "email",
+      label: t("labels.email"),
+      type: "email",
+      placeholder: t("placeholders.email"),
+    },
+    {
+      id: "message",
+      label: t("labels.message"),
+      type: "text",
+      placeholder: t("placeholders.message"),
+    },
+  ] as const;
+
   return (
     <section className={styles.form__section}>
       <form className={styles.form} onSubmit={handleFormSubmit} noValidate>
-        <h3 className={styles.form__title}>Подати заявку</h3>
-        <p className={styles.form__p}>
-          Будь-ласка, заповніть форму нижче для консультації
-        </p>
+        <h3 className={styles.form__title}>{t("title")}</h3>
+        <p className={styles.form__p}>{t("subtitle")}</p>
 
         {FORM_INPUTS.map((el) => {
           const fieldId = el.id as keyof typeof formData;
@@ -113,7 +119,7 @@ export const Form = () => {
         })}
 
         <button className={styles.form__btn} type="submit">
-          Дізнатися деталі
+          {t("button")}
         </button>
       </form>
     </section>
