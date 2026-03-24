@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import styles from "./Header.module.scss";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
+import { locales } from "@/proxy";
+
+import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 
 export const Header = () => {
   const [isOpenServices, setIsOpenServices] = useState(false);
@@ -80,17 +82,15 @@ export const Header = () => {
             <span className={styles.header__nav__list__item__link}>
               {t("services")}
             </span>
-            <Image
-              width={14}
-              height={14}
-              src="/Dropdown.svg"
-              alt=""
+            <ChevronDown
+              size={16}
               className={`${styles.header__dropdown} ${isOpenServices ? styles.active : ""}`}
             />
+
             {isOpenServices && (
               <ul className={styles.dropdown_menu}>
-                {SERVICES_LINKS.map((service, index) => (
-                  <li key={index}>
+                {SERVICES_LINKS.map((service) => (
+                  <li key={service.label}>
                     <Link href={service.href}>{service.label}</Link>
                   </li>
                 ))}
@@ -116,25 +116,20 @@ export const Header = () => {
               <button className={styles.header__nav__right__language__btn}>
                 {currentLang}
               </button>
-              <Image
-                width={14}
-                height={14}
-                src="/Dropdown.svg"
-                alt=""
+              <ChevronDown
+                size={12}
                 className={`${styles.header__dropdown} ${isOpenLanguages ? styles.active : ""}`}
               />
             </div>
             {isOpenLanguages && (
               <ul className={styles.dropdown_languages}>
-                <li>
-                  <button onClick={() => changeLanguage("ua")}>UA</button>
-                </li>
-                <li>
-                  <button onClick={() => changeLanguage("en")}>EN</button>
-                </li>
-                <li>
-                  <button onClick={() => changeLanguage("ru")}>RU</button>
-                </li>
+                {locales.map((locale) => (
+                  <li key={locale}>
+                    <button onClick={() => changeLanguage(locale)}>
+                      {locale.toUpperCase()}
+                    </button>
+                  </li>
+                ))}
               </ul>
             )}
           </div>
@@ -147,13 +142,15 @@ export const Header = () => {
         aria-label={isMenuOpen ? "Закрити меню" : "Відкрити меню"}
         aria-expanded={isMenuOpen}
       >
-        <Image
-          width={24}
-          height={24}
-          src={isMenuOpen ? "/Close.svg" : "/Menu.svg"}
-          alt=""
-          className={styles.header__burger__img}
-        />
+        {isMenuOpen ? (
+          <X size={24} color="#ffffff" className={styles.header__burger__img} />
+        ) : (
+          <Menu
+            size={24}
+            color="#ffffff"
+            className={styles.header__burger__img}
+          />
+        )}
       </button>
 
       <div
@@ -171,11 +168,8 @@ export const Header = () => {
                 aria-expanded={mobileServicesOpen}
               >
                 <p>{t("services")}</p>
-                <Image
-                  width={14}
-                  height={14}
-                  src="/right.svg"
-                  alt=""
+                <ChevronRight
+                  size={18}
                   className={`${styles.mobileMenu__dropdown} ${mobileServicesOpen ? styles.mobileMenu__dropdown__active : ""}`}
                 />
               </button>
@@ -212,11 +206,8 @@ export const Header = () => {
                 aria-expanded={mobileLangOpen}
               >
                 <p>{t("language")}</p>
-                <Image
-                  width={14}
-                  height={14}
-                  src="/right.svg"
-                  alt=""
+                <ChevronRight
+                  size={18}
                   className={`${styles.mobileMenu__dropdown} ${mobileLangOpen ? styles.mobileMenu__dropdown__active : ""}`}
                 />
               </button>
@@ -224,15 +215,13 @@ export const Header = () => {
               <ul
                 className={`${styles.mobileSubMenu} ${mobileLangOpen ? styles.mobileSubMenu__active : ""}`}
               >
-                <li>
-                  <button onClick={() => changeLanguage("ua")}>UA</button>
-                </li>
-                <li>
-                  <button onClick={() => changeLanguage("en")}>EN</button>
-                </li>
-                <li>
-                  <button onClick={() => changeLanguage("ru")}>RU</button>
-                </li>
+                {locales.map((locale) => (
+                  <li key={locale}>
+                    <button onClick={() => changeLanguage(locale)}>
+                      {locale.toUpperCase()}
+                    </button>
+                  </li>
+                ))}
               </ul>
             </li>
           </ul>

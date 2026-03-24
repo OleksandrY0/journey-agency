@@ -17,12 +17,11 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({
   children,
-  params, // ЗМІНА 1: Більше не робимо деструктуризацію тут
+  params,
 }: Readonly<{
   children: React.ReactNode;
-  params: Promise<{ locale: string }>; // ЗМІНА 2: Типізуємо як Promise
+  params: Promise<{ locale: string }>;
 }>) {
-  // ЗМІНА 3: Розпаковуємо locale через await
   const { locale } = await params;
 
   const messages = await getMessages();

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import styles from "./Form.module.scss";
 import { useTranslations } from "next-intl";
+import { sendContactForm } from "@/services/contact";
 
 const EMAIL_PATTERN = /^[\w.+-]+@([\w-]+\.){1,3}[\w-]{2,}$/;
 
@@ -13,6 +14,7 @@ export const Form = () => {
     message: "",
   });
   const [errors, setErrors] = useState({ name: "", email: "", message: "" });
+  const t = useTranslations("Form");
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,24 +46,15 @@ export const Form = () => {
     }
 
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
+      await sendContactForm(formData);
 
-      if (response.ok) {
-        setFormData({ name: "", email: "", message: "" });
-        alert("Заявка прийнята");
-      } else {
-        alert("Помилка при відправці сервером");
-      }
+      setFormData({ name: "", email: "", message: "" });
+      alert(t("alerts.success"));
     } catch (error) {
       console.error("Помилка мережі:", error);
+      alert(t("alerts.error"));
     }
   };
-
-  const t = useTranslations("Form");
 
   const FORM_INPUTS = [
     {

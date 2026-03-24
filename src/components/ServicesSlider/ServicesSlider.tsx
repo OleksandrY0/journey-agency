@@ -8,51 +8,12 @@ import "swiper/css/pagination";
 
 import styles from "./ServicesSlider.module.scss";
 import { useTranslations } from "next-intl";
+import { useServicesData } from "@/hooks/useServicesData";
 
 export const ServicesSlider = () => {
   const t = useTranslations("Services");
-  const SERVICES_DATA = [
-    {
-      id: "concierge",
-      title: t("items.concierge.title"),
-      description: t("items.concierge.description"),
-      features: t.raw("items.concierge.features"),
-      btnText: t("items.concierge.button"),
-      isLarge: true,
-    },
-    {
-      id: "visa-support",
-      title: t("items.visaSupport.title"),
-      description: t("items.visaSupport.description"),
-      features: t.raw("items.visaSupport.features"),
-      btnText: t("items.visaSupport.button"),
-      isLarge: false,
-    },
-    {
-      id: "consultation",
-      title: t("items.consultation.title"),
-      description: t("items.consultation.description"),
-      features: t.raw("items.consultation.features"),
-      btnText: t("items.consultation.button"),
-      isLarge: false,
-    },
-    {
-      id: "b2b",
-      title: t("items.b2b.title"),
-      description: t("items.b2b.description"),
-      features: t.raw("items.b2b.features"),
-      btnText: t("items.b2b.button"),
-      isLarge: false,
-    },
-    {
-      id: "guides",
-      title: t("items.guides.title"),
-      description: t("items.guides.description"),
-      features: t.raw("items.guides.features"),
-      btnText: t("items.guides.button"),
-      isLarge: false,
-    },
-  ];
+  const SERVICES_DATA = useServicesData();
+
   return (
     <section className={styles.services}>
       <div className={styles.services__container}>
@@ -90,10 +51,10 @@ export const ServicesSlider = () => {
                 </div>
 
                 <div className={styles.card__bottom}>
-                  <div className={styles.card__list_title}>Що входить:</div>
+                  <div className={styles.card__list_title}>{t("includes")}</div>
                   <ul className={styles.card__list}>
-                    {service.features.map((item, i) => (
-                      <li key={i}>{item}</li>
+                    {service.features.map((item) => (
+                      <li key={item}>{item}</li>
                     ))}
                   </ul>
                 </div>

@@ -1,8 +1,9 @@
 import createMiddleware from "next-intl/middleware";
 
-export default createMiddleware({
-  locales: ["ua", "en", "ru"],
+export const locales = ["ua", "en", "ru"] as const;
 
+export default createMiddleware({
+  locales,
   defaultLocale: "ua",
 });
 

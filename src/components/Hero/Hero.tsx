@@ -15,11 +15,10 @@ export const Hero = () => {
           </h1>
 
           <div className={styles.hero__content__box}>
-            {" "}
             <p className={styles.hero__content__p}>{t("description")}</p>
             <div className={styles.hero__img__wrapper_phone}>
               <Image
-                src="/women.svg"
+                src="/women.png"
                 alt="Professional consultant"
                 className={styles.hero__image}
                 priority
@@ -33,7 +32,7 @@ export const Hero = () => {
         </div>
         <div className={styles.hero__img__wrapper}>
           <Image
-            src="/women.svg"
+            src="/women.png"
             alt="Professional consultant"
             className={styles.hero__image}
             priority
