@@ -71,7 +71,11 @@ export const Header = () => {
       <nav className={styles.header__nav} aria-label="Головне навігаційне меню">
         <ul className={styles.header__nav__list}>
           <li className={styles.header__nav__list__item}>
-            <Link href="#about">{t("about")}</Link>
+            <Link href="#about">
+              <span className={styles.header__nav__list__item__link}>
+                {t("about")}
+              </span>
+            </Link>
           </li>
 
           <li

@@ -61,7 +61,18 @@
     padding-block: 12px;
     border-radius: 14px;
     width: 100%;
+    height: 56px;
     max-width: 350px;
     color: $color-gray-700;
+  }
+}
+
+.loader {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }

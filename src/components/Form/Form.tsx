@@ -4,6 +4,7 @@ import { useState } from "react";
 import styles from "./Form.module.scss";
 import { useTranslations } from "next-intl";
 import { sendContactForm } from "@/services/contact";
+import { Loader } from "lucide-react";
 
 const EMAIL_PATTERN = /^[\w.+-]+@([\w-]+\.){1,3}[\w-]{2,}$/;
 
@@ -14,6 +15,7 @@ export const Form = () => {
     message: "",
   });
   const [errors, setErrors] = useState({ name: "", email: "", message: "" });
+  const [loading, setLoading] = useState(false);
   const t = useTranslations("Form");
 
   const handleFormSubmit = async (e: React.FormEvent) => {
@@ -45,6 +47,8 @@ export const Form = () => {
       return;
     }
 
+    setLoading(true);
+
     try {
       await sendContactForm(formData);
 
@@ -53,6 +57,8 @@ export const Form = () => {
     } catch (error) {
       console.error("Помилка мережі:", error);
       alert(t("alerts.error"));
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -111,8 +117,8 @@ export const Form = () => {
           );
         })}
 
-        <button className={styles.form__btn} type="submit">
-          {t("button")}
+        <button className={styles.form__btn} type="submit" disabled={loading}>
+          {loading ? <Loader className={styles.loader} /> : t("button")}
         </button>
       </form>
     </section>
