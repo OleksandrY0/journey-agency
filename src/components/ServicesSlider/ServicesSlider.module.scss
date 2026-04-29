@@ -1,0 +1,108 @@
+@use "@/styles/_mixins.scss" as *;
+@use "@/styles/_variables.scss" as *;
+
+.services {
+  @include content-padding-inline;
+
+  :global(.swiper) {
+    padding: 40px 0;
+  }
+
+  :global(.swiper-button-next),
+  :global(.swiper-button-prev) {
+    width: 48px;
+    height: 48px;
+    padding: 16px;
+    @include blue-gradient;
+    border-radius: 50%;
+    color: white !important;
+    transition: all 0.3s ease;
+
+    @media (max-width: 480px) {
+      display: none;
+    }
+  }
+}
+
+.slide {
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+  background: transparent;
+}
+
+.card {
+  width: 100%;
+  padding: 37.5px 32px;
+  background-color: $color-gray-50;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+  opacity: 0.6;
+  gap: 64px;
+  transition: all 0.4s ease;
+
+  &__border {
+    width: 60%;
+    height: 2px;
+    @include blue-gradient;
+  }
+
+  &__top {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+
+    &__line {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 2px;
+    }
+  }
+
+  &__price {
+    color: $color-gray-700;
+  }
+
+  &__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    width: 100%;
+  }
+
+  &__country {
+    width: 64px;
+    height: 64px;
+  }
+
+  &__btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    @include blue-gradient;
+    color: white;
+  }
+
+  :global(.swiper-slide-active) & {
+    opacity: 1;
+    padding: 70px 32px;
+  }
+
+  &__description {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #64748b;
+  }
+}

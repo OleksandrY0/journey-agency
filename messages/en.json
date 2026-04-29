@@ -1,0 +1,131 @@
+{
+  "Header": {
+    "about": "About me",
+    "services": "Services",
+    "contacts": "Contacts",
+    "consultation": "Get a consultation",
+    "language": "Language",
+    "servicesList": {
+      "concierge": "Concierge service",
+      "visa": "Visa support",
+      "consulting": "Consulting",
+      "b2b": "B2B",
+      "guides": "Guides"
+    }
+  },
+  "Hero": {
+    "title1": "Plan with confidence.",
+    "title2": "Travel without borders",
+    "description": "We help clients obtain visas and unlock new opportunities abroad. Clear strategy, professional guidance, and support at every stage of the process.",
+    "button": "Get a consultation"
+  },
+  "Services": {
+    "includes": "What's included:",
+    "items": {
+      "concierge": {
+        "title": "Concierge service",
+        "description": "Personalized support for clients who need maximum assistance and minimum involvement in the process.",
+        "features": [
+          "analysis of your situation",
+          "selection of the optimal visa type",
+          "full document support",
+          "communication at all stages"
+        ],
+        "button": "Get a consultation"
+      },
+      "visaSupport": {
+        "title": "Visa support",
+        "description": "Professional assistance in visa processing with a clear understanding of requirements and procedures.",
+        "features": [
+          "document review and preparation",
+          "country requirements consultation",
+          "application submission support",
+          "reducing refusal risks"
+        ],
+        "button": "Find out details"
+      },
+      "consultation": {
+        "title": "Professional consultations / training",
+        "description": "Practical materials for independent preparation for the visa process.",
+        "features": [
+          "specific case analysis",
+          "answers to your questions",
+          "submission recommendations",
+          "training materials"
+        ],
+        "button": "Book a consultation"
+      },
+      "b2b": {
+        "title": "B2B",
+        "description": "Visa solutions for companies, teams, and corporate clients.",
+        "features": [
+          "employee support",
+          "business visa processing",
+          "individual cooperation terms",
+          "long-term solutions"
+        ],
+        "button": "Contact us"
+      },
+      "guides": {
+        "title": "Guides",
+        "description": "Practical materials for independent preparation for the visa process.",
+        "features": [
+          "step-by-step instructions",
+          "current requirements",
+          "useful checklists",
+          "common mistakes"
+        ],
+        "button": "View guides"
+      }
+    }
+  },
+  "Form": {
+    "title": "Submit a request",
+    "subtitle": "Please fill out the form below for a consultation",
+    "labels": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message"
+    },
+    "placeholders": {
+      "name": "Your details",
+      "email": "Your email",
+      "message": "Enter text"
+    },
+    "errors": {
+      "nameEmpty": "Please enter your name",
+      "nameShort": "Your name is too short",
+      "emailInvalid": "Enter a valid email",
+      "messageShort": "Describe the problem (Minimum 6 characters)"
+    },
+    "alerts": {
+      "success": "Request accepted",
+      "error": "Server error while sending"
+    },
+    "button": "Find out details"
+  },
+  "Footer": {
+    "subtitle": "Contact us",
+    "title": "Start your visa journey with confidence.",
+    "about": "About me",
+    "services": "Services",
+    "contacts": "Contacts",
+    "copyright": "Journey Agency. All rights reserved"
+  },
+  "Countries": {
+    "target": "Tourist / Business",
+    "p": "Document preparation and support until visa approval",
+    "btnText": "Apply now",
+    "list": {
+      "PL": { "countryName": "Poland", "price": "120$" },
+      "AU": { "countryName": "Australia", "price": "250$" },
+      "DE": { "countryName": "Germany", "price": "130$" },
+      "KR": { "countryName": "South Korea", "price": "180$" },
+      "AE": { "countryName": "UAE", "price": "150$" },
+      "GB": { "countryName": "United Kingdom", "price": "200$" },
+      "US": { "countryName": "USA", "price": "220$" },
+      "JP": { "countryName": "Japan", "price": "160$" },
+      "CA": { "countryName": "Canada", "price": "190$" }
+    }
+  }
+}

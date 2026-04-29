@@ -1,0 +1,110 @@
+@use "@/styles/_variables.scss" as *;
+@use "@/styles/_mixins.scss" as *;
+
+.footer {
+  background-color: $footer-bottom-color;
+
+  &__top {
+    @include header-padding-inline;
+    background-color: $footer-top-color;
+    padding-block: 80px;
+
+    display: grid;
+    gap: 40px;
+    grid-template-columns: 1fr;
+
+    @include on-tablet {
+      padding-block: 120px;
+      grid-template-columns: 2fr 1fr;
+    }
+
+    &__text {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    &__info {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+  }
+
+  &__bottom {
+    @include header-padding-inline;
+    min-height: 80px; // Замість жорсткого header-height для гнучкості
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap; // Щоб на мобілці не вилазило
+    gap: 20px;
+    padding-block: 20px;
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    &__item {
+      a {
+        color: #cbd5e1;
+        font-size: 18px;
+        text-decoration: none;
+        transition: color 0.3s;
+        &:hover {
+          color: white;
+        }
+      }
+    }
+  }
+
+  &__logo {
+    @include logo-text;
+    &_small {
+      @include logo-text;
+      font-size: 16px; // Робимо лого внизу трохи меншим
+    }
+  }
+
+  &__nav {
+    display: none;
+    @include on-pc {
+      display: flex;
+    }
+
+    &__list {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+      a {
+        color: white;
+        text-decoration: none;
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+
+  &__date {
+    color: #8ea2b8;
+    font-size: 14px;
+    width: 100%;
+    text-align: center;
+    @include on-tablet {
+      width: auto;
+    }
+  }
+
+  &__p {
+    color: $color-gray-100;
+  }
+
+  &__title {
+    color: $color-gray-50;
+  }
+}
