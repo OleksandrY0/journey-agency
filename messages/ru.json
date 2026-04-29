@@ -111,5 +111,21 @@
     "services": "Услуги",
     "contacts": "Контакты",
     "copyright": "Journey Agency. Все права защищены"
+  },
+  "Countries": {
+    "target": "Туристическая / Бизнес",
+    "p": "Подготовка документов и поддержка до получения визы",
+    "btnText": "Подать заявку",
+    "list": {
+      "PL": { "countryName": "Польша", "price": "120$" },
+      "AU": { "countryName": "Австралия", "price": "250$" },
+      "DE": { "countryName": "Германия", "price": "130$" },
+      "KR": { "countryName": "Южная Корея", "price": "170$" },
+      "AE": { "countryName": "ОАЭ", "price": "150$" },
+      "GB": { "countryName": "Великобритания", "price": "200$" },
+      "US": { "countryName": "США", "price": "220$" },
+      "JP": { "countryName": "Япония", "price": "160$" },
+      "CA": { "countryName": "Канада", "price": "190$" }
+    }
   }
 }

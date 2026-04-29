@@ -7,12 +7,11 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 import styles from "./ServicesSlider.module.scss";
-import { useTranslations } from "next-intl";
-import { useServicesData } from "@/hooks/useServicesData";
+import { useCountriesList } from "@/hooks/useCountriesList";
+import ReactCountryFlag from "react-country-flag";
 
 export const ServicesSlider = () => {
-  const t = useTranslations("Services");
-  const SERVICES_DATA = useServicesData();
+  const COUNTRIES_LIST = useCountriesList();
 
   return (
     <section className={styles.services}>
@@ -39,24 +38,34 @@ export const ServicesSlider = () => {
           }}
           className={styles.mySwiper}
         >
-          {SERVICES_DATA.map((service, index) => (
-            <SwiperSlide key={index} className={styles.slide}>
+          {COUNTRIES_LIST.map((service) => (
+            <SwiperSlide key={service.id} className={styles.slide}>
               <div className={styles.card}>
-                <div className={styles.card__border}></div>
+                {/* <div className={styles.card__border}></div> */}
                 <div className={styles.card__top}>
-                  <h3 className={styles.card__title}>{service.title}</h3>
-                  <p className={styles.card__description}>
-                    {service.description}
-                  </p>
+                  <div className={styles.card__top__line}>
+                    <h3 className={styles.card__title}>
+                      {service.countryName}
+                    </h3>
+                    <ReactCountryFlag
+                      countryCode={service.id}
+                      svg
+                      className={styles.card__country}
+                      aria-label={service.countryName}
+                      style={{
+                        width: "24px",
+                        height: "24px",
+                        borderRadius: "50%",
+                        objectFit: "cover",
+                      }}
+                    />
+                  </div>
+                  <span>{service.target}</span>
                 </div>
 
                 <div className={styles.card__bottom}>
-                  <div className={styles.card__list_title}>{t("includes")}</div>
-                  <ul className={styles.card__list}>
-                    {service.features.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+                  <h3 className={styles.card__price}>{service.price}</h3>
+                  <span className={styles.card__description}>{service.p}</span>
                 </div>
 
                 <button className={styles.card__btn}>{service.btnText}</button>

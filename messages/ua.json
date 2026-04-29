@@ -111,5 +111,21 @@
     "services": "Послуги",
     "contacts": "Контакти",
     "copyright": "Journey Agency. Всі права захищені"
+  },
+  "Countries": {
+    "target": "Туристична / Бізнес",
+    "p": "Підготовка документів та підтримка до отримання візи",
+    "btnText": "Подати заявку",
+    "list": {
+      "PL": { "countryName": "Польща", "price": "120$" },
+      "AU": { "countryName": "Австралія", "price": "250$" },
+      "DE": { "countryName": "Німеччина", "price": "130$" },
+      "KR": { "countryName": "Південна Корея", "price": "170$" },
+      "AE": { "countryName": "ОАЕ", "price": "150$" },
+      "GB": { "countryName": "Велика Британія", "price": "200$" },
+      "US": { "countryName": "США", "price": "220$" },
+      "JP": { "countryName": "Японія", "price": "160$" },
+      "CA": { "countryName": "Канада", "price": "190$" }
+    }
   }
 }

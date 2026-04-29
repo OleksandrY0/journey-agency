@@ -44,7 +44,7 @@
   text-align: center;
   box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
   opacity: 0.6;
-  gap: 32px;
+  gap: 64px;
   transition: all 0.4s ease;
 
   &__border {
@@ -57,12 +57,31 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+    align-items: center;
+
+    &__line {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 2px;
+    }
+  }
+
+  &__price {
+    color: $color-gray-700;
   }
 
   &__bottom {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    align-items: center;
+    width: 100%;
+  }
+
+  &__country {
+    width: 64px;
+    height: 64px;
   }
 
   &__btn {
@@ -85,31 +104,5 @@
     font-size: 16px;
     line-height: 1.5;
     color: #64748b;
-  }
-
-  &__list_title {
-    font-weight: 600;
-    text-align: left;
-    width: 100%;
-  }
-
-  &__list {
-    list-style: none;
-    padding: 0;
-    width: 100%;
-    text-align: left;
-
-    li {
-      margin-bottom: 12px;
-      color: #94a3b8;
-      display: flex;
-      align-items: flex-start;
-
-      &::before {
-        content: "•";
-        margin-right: 8px;
-        color: #cbd5e1;
-      }
-    }
   }
 }

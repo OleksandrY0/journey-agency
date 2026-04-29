@@ -111,5 +111,21 @@
     "services": "Services",
     "contacts": "Contacts",
     "copyright": "Journey Agency. All rights reserved"
+  },
+  "Countries": {
+    "target": "Tourist / Business",
+    "p": "Document preparation and support until visa approval",
+    "btnText": "Apply now",
+    "list": {
+      "PL": { "countryName": "Poland", "price": "120$" },
+      "AU": { "countryName": "Australia", "price": "250$" },
+      "DE": { "countryName": "Germany", "price": "130$" },
+      "KR": { "countryName": "South Korea", "price": "180$" },
+      "AE": { "countryName": "UAE", "price": "150$" },
+      "GB": { "countryName": "United Kingdom", "price": "200$" },
+      "US": { "countryName": "USA", "price": "220$" },
+      "JP": { "countryName": "Japan", "price": "160$" },
+      "CA": { "countryName": "Canada", "price": "190$" }
+    }
   }
 }
